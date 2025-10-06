@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Event Registration & Ticket Booking</title>
+<style>
+  body {
+    font-family: "Segoe UI", sans-serif;
+    background: #f4f7fa;
+    margin: 0;
+    padding: 0;
+  }
+  .container {
+    width: 600px;
+    margin: 30px auto;
+    background: white;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.15);
+  }
+  h2, h3 {
+    text-align: center;
+    color: #333;
+  }
+  label {
+    font-weight: 500;
+  }
+  input, select {
+    width: 100%;
+    padding: 10px;
+    margin: 6px 0 15px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+  }
+  input:focus {
+    border-color: #4CAF50;
+    background: #f5fff5;
+    outline: none;
+  }
+  .ticket-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .ticket-btn {
+    width: 30px;
+    height: 30px;
+    font-size: 18px;
+    border: none;
+    background: #4CAF50;
+    color: white;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .ticket-btn:disabled {
+    background: gray;
+  }
+  .total {
+    text-align: right;
+    font-weight: bold;
+    color: #333;
+    margin-top: 10px;
+  }
+  .btn {
+    display: inline-block;
+    background: #4CAF50;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .btn:hover { background: #45a049; }
+  .error {
+    color: red;
+    font-size: 14px;
+  }
+  .booking-history {
+    margin-top: 25px;
+  }
+  .booking-card {
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    position: relative;
+  }
+  .history-btn {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    background: crimson;
+    color: white;
+    border: none;
+    padding: 4px 7px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+  }
+  .edit-btn {
+    background: #007bff;
+    margin-right: 5px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>🎫 Event Registration & Ticket Booking</h2>
+
+  <!-- Booking Form -->
+  <form id="bookingForm">
+    <label>Name:</label>
+    <input type="text" id="name" required>
+
+    <label>Email:</label>
+    <input type="email" id="email" required>
+
+    <label>Phone:</label>
+    <input type="text" id="phone" maxlength="10" required>
+
+    <label>Event Date:</label>
+    <input type="date" id="eventDate" required>
+
+    <label>Ticket Type:</label><br>
+    <input type="radio" name="ticketType" value="Regular" required> Regular (₹500)
+    <input type="radio" name="ticketType" value="VIP"> VIP (₹1000)
+    <input type="radio" name="ticketType" value="Student"> Student (₹300)
+    <br><br>
+
+    <div class="ticket-section">
+      <label>Number of Tickets:</label>
+      <button type="button" class="ticket-btn" id="minusBtn">−</button>
+      <input type="number" id="ticketCount" value="1" min="1" readonly>
+      <button type="button" class="ticket-btn" id="plusBtn">+</button>
+    </div>
+
+    <div class="total" id="totalPrice">Total: ₹500</div>
+
+    <div class="error" id="errorMsg"></div>
+    <button type="submit" class="btn">Confirm Booking</button>
+  </form>
+
+  <!-- Booking History -->
+  <div class="booking-history">
+    <h3>📜 Booking History</h3>
+    <div id="historyList">No previous bookings.</div>
+  </div>
+</div>
+
+<script src="./p4.js"></script>
+
+</body>
+</html>
